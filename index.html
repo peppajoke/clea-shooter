@@ -42,7 +42,7 @@ button.sec{background:#456}input{padding:9px;font-size:16px;border-radius:6px;bo
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import {joinRoom, selfId} from 'https://esm.sh/trystero@0.21.0/nostr';
-const APP={appId:'clea-shooter-v1',relayUrls:['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net','wss://nostr.mom','wss://relay.snort.social']};
+const APP={appId:'clea-shooter-v1',relayUrls:['wss://nos.lol','wss://relay.primal.net','wss://relay.snort.social','wss://relay.nostr.band']};
 const $=id=>document.getElementById(id);
 const AW=60,AD=40,SPD=7,R=.45,EYE=1.6,GRAV=22,JUMP=8,DMG=25;
 const adj=['Swift','Grumpy','Neon','Sneaky','Cosmic','Fuzzy','Rapid','Lucky'],noun=['Otter','Falcon','Badger','Lynx','Mango','Comet','Pixel','Yeti'];
@@ -154,7 +154,7 @@ for(const [x,z,w,d] of [[0,-AD/2-.5,AW+2,1],[0,AD/2+.5,AW+2,1],[-AW/2-.5,0,1,AD]
 const gun=new THREE.Group();const gm=new THREE.MeshStandardMaterial({color:0x222831,flatShading:true});
 const g1=new THREE.Mesh(new THREE.BoxGeometry(.08,.1,.45),gm);gun.add(g1);const g2=new THREE.Mesh(new THREE.BoxGeometry(.06,.14,.08),gm);g2.position.set(0,-.1,.12);gun.add(g2);
 const flash=new THREE.Mesh(new THREE.SphereGeometry(.05,6,4),new THREE.MeshBasicMaterial({color:0xffdd55}));flash.position.z=-.27;flash.visible=false;gun.add(flash);
-gun.position.set(.22,-.2,-.45);cam.add(gun);scene.add(cam);
+gun.scale.setScalar(.55);gun.position.set(.2,-.17,-.45);cam.add(gun);scene.add(cam);
 // avatars
 const avatars={};
 function tagTex(p){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');
@@ -233,7 +233,7 @@ function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;cd-=dt;
       const a=Math.atan2(b.tx-b.x,b.tz-b.z),sp=SPD*(tg?.45:.65);
       if(physics(b,Math.sin(a)*sp,Math.cos(a)*sp,dt,false))b.stuck=(b.stuck||0)+dt;
       b.yaw=tg?Math.atan2(-(tg.x-b.x),-(tg.z-b.z)):Math.atan2(-Math.sin(a),-Math.cos(a));
-      b.cd-=dt;if(tg&&b.cd<=0){b.cd=.6+Math.random()*.7;const sp2=.06;const d=new THREE.Vector3(td.x+(Math.random()-.5)*sp2,td.y+(Math.random()-.5)*sp2,td.z+(Math.random()-.5)*sp2).normalize();fire(b,d)}
+      b.cd-=dt;if(tg&&b.cd<=0){b.cd=1+Math.random()*.9;const sp2=.14;const d=new THREE.Vector3(td.x+(Math.random()-.5)*sp2,td.y+(Math.random()-.5)*sp2,td.z+(Math.random()-.5)*sp2).normalize();fire(b,d)}
     }
     acc+=dt;if(acc>.05){acc=0;sendState();if(isHost)sendWorld()}
   }
