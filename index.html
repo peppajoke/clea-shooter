@@ -56,7 +56,7 @@ function renderList(){
 }
 setInterval(renderList,2000);
 const esc=s=>String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function announce(){if(sendAnn&&room&&isHost)sendAnn({code,name:myName()+"'s lobby",count:Object.keys(players).length,ts:Date.now()})}
+function announce(){if(sendAnn&&room&&isHost)sendAnn({code,name:myName()+"'s lobby",count:Object.keys(players).length+bots.length,ts:Date.now()})}
 setInterval(announce,2500);
 
 // ---- game room ----
@@ -81,7 +81,7 @@ function enter(c,host){
   renderLobby();announce();
 }
 function sendState(){act.st&&act.st({name:me.name,x:me.x,y:me.y,a:me.a,hp:me.hp,host:isHost})}
-function sendWorld(){act.world&&act.world({bots:bots.map(b=>({id:b.id,name:b.name,x:b.x,y:b.y,a:b.a,hp:b.hp})),scores})}
+function sendWorld(){act.world&&act.world({bots:bots.map(b=>({id:b.id,name:b.name,x:b.x,y:b.y,a:b.a,hp:b.hp,bot:true})),scores})}
 function renderLobby(){
   const all=[...Object.values(players),...bots];
   $('players').innerHTML=all.map(p=>`<div class="row player"><span>${p.bot?'🤖':'🙂'} ${esc(p.name)}${p.id===selfId?' (you)':''}${p.id===hostId?' 👑':''}</span><span>${scores[p.id]||0} kills</span></div>`).join('');
